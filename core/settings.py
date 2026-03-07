@@ -24,6 +24,8 @@ INSTALLED_APPS = [
     "huey.contrib.djhuey",
     "rest_framework",
     "rest_framework_simplejwt",
+    "places",
+    "accounts",
 ]
 
 MIDDLEWARE = [
@@ -53,7 +55,7 @@ TEMPLATES = [
     },
 ]
 
-ASGI_APPLICATION = "myproject.asgi.application"
+ASGI_APPLICATION = "core.asgi.application"
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -99,6 +101,10 @@ SIMPLE_JWT = {
     "BLACKLIST_AFTER_ROTATION": True,
     "AUTH_HEADER_TYPES": ("Bearer",),
 }
+
+LOGIN_URL = "/accounts/login/"
+LOGIN_REDIRECT_URL = "/map/"
+LOGOUT_REDIRECT_URL = "/accounts/login/"
 
 # ruff: noqa: F403, E402
 from core.extended_settings.channels import *
